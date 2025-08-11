@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boka Biral — Custom Cat Food</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff7ed;--card:#ffffff;--text:#1f2937;--muted:#6b7280;--accent:#d97706;--ring:rgba(217,119,6,.25);--dark:#7c2d12}
+  *{box-sizing:border-box}
+  body{font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0}
+  a{text-decoration:none;color:inherit}
+  header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid #eee;z-index:50}
+  .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+  .brand{font-weight:700;letter-spacing:-.02em}
+  .navlinks{display:flex;gap:18px;color:var(--muted);font-weight:600}
+  .section{max-width:1100px;margin:24px auto 0;padding:0 20px}
+  .section-title{font-size:1.6rem;letter-spacing:-.01em;max-width:1100px;margin:28px auto 12px;padding:0 20px}
+  .hero{max-width:1100px;margin:24px auto 0;padding:24px 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+  @media (max-width:900px){.hero{grid-template-columns:1fr}}
+  .hero h1{font-size:2.2rem;margin:0 0 8px;letter-spacing:-.01em;font-weight:600}
+  .hero p{color:var(--muted);margin:0 0 14px}
+  .cta{background:var(--accent);color:#fff;border:none;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fffbeb;color:#9a3412;border:1px solid #fed7aa;padding:6px 10px;border-radius:999px;font-size:.9rem}
+  .container{max-width:1100px;margin:0 auto 30px;display:grid;grid-template-columns:1fr 360px;gap:20px;padding:0 20px}
+  @media (max-width:1000px){.container{grid-template-columns:1fr}}
+  .card{background:var(--card);padding:20px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+  .sidebar{position:sticky;top:84px;align-self:start}
+  h2{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .helper{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+  .divider{border:0;border-top:1px solid #eee;margin:16px 0}
+  .price{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+  .nutrition{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:.95rem}
+  .row{margin-bottom:16px}
+  .label{font-weight:600;margin-bottom:6px;display:block}
+  .optgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .opt{border:1px solid #e5e7eb;border-radius:12px;padding:10px;cursor:pointer;user-select:none;text-align:center}
+  .opt small{display:block;font-size:.75rem;color:#6b7280;margin-top:4px}
+  .opt input{display:none}
+  .opt.active{outline:3px solid var(--ring);border-color:var(--accent)}
+  .inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .slider-row{margin-bottom:16px}
+  .slider-row label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .badge{background:#f1f5f9;color:#0f172a;font-size:.8rem;padding:2px 8px;border-radius:999px}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty input{width:80px;padding:8px 10px;border:1px solid #e5e7eb;border-radius:10px}
+  .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--muted);color:#6b7280;font-size:12px;line-height:1;margin-left:8px;cursor:help;position:relative}
+  .info .tip{display:none;position:absolute;left:22px;top:50%;transform:translateY(-50%);background:#111827;color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .info:hover .tip,.info.open .tip,.info:focus-within .tip{display:block}
+  .grid3{max-width:1100px;margin:0 auto 30px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.grid3{grid-template-columns:1fr}}
+  .benefit{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+  footer{border-top:1px solid #eee;margin-top:30px}
+  .foot{max-width:1100px;margin:auto;padding:20px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .modal{position:fixed;inset:0;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.4);z-index:60;overflow-y:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .modal.open{display:flex}
+  .modal .sheet{background:#fff;border-radius:16px;padding:20px;max-width:640px;width:92%;max-height:90vh;max-height:90dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .table th,.table td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+  .btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+  .btn{background:#111827;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+  .btn.alt{background:#e5e7eb;color:#111827}
+  /* mobilebar removed */
+  .field{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px}
+  #sliders{scroll-margin-top:120px}
+  .linklike{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font-weight:700}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  #qty-presets{margin-top:8px}
+  .chip{border:1px solid #e5e7eb;border-radius:999px;padding:6px 10px;cursor:pointer;background:#fff;font-weight:700}
+  .chip.active{outline:3px solid var(--ring);border-color:var(--accent)}
+  .badge-mini{font-size:.7rem;background:#ecfeff;border:1px solid #a5f3fc;padding:0 6px;border-radius:999px;margin-left:6px}
+.hero .benefit{align-self:start}
+.hero .benefit ul{margin:8px 0 0 0;padding-left:18px;list-style:disc;line-height:1.5;color:var(--muted)}
+.trust{max-width:1100px;margin:6px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.trust{grid-template-columns:1fr 1fr}}
+.titem{background:var(--card);border:1px solid #f3f4f6;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.titem strong{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Boka Biral</div>
+      <nav class="navlinks">
+        <a href="#builder">Build</a>
+        <a href="#ingredients">Ingredients</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="pill">Custom • Freshly mixed • Fair price</span>
+      <h1>Fresh, custom cat food—mixed for your cat, priced for real life.</h1>
+      <p>Start with a solid chicken base, add coat care or kidney‑friendly options, and tune your blend. Nutrition and price update live. Packed fresh in 500 g bags.</p>
+      <button class="cta" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Start building</button>
+    </div>
+  </section>
+
+  <section class="section" id="trust">
+    <div class="trust">
+      <div class="titem"><strong>Transparent pricing</strong><div class="muted">Unit costs, savings and shipping shown up front.</div></div>
+      <div class="titem"><strong>Fresh 500 g packs</strong><div class="muted">Mixed to order in small batches.</div></div>
+      <div class="titem"><strong>Community partners</strong><div class="muted">We support the rescues listed below.</div></div>
+      <div class="titem"><strong>Real support</strong><div class="muted">Message us; humans answer.</div></div>
+    </div>
+  </section>
+
+  <h2 id="builder" class="section section-title">Your cat. Your blend.</h2>
+  <section class="container">
+    <div class="card">
+      <h2 style="margin-top:0">BUILD YOUR MIX — PACKED IN 500 G PACKS</h2>
+      <p class="muted" style="margin-top:4px">Adjust the sliders. Need help? Use the guide.</p>
+      <div id="sliders"></div>
+      <div class="inline" style="justify-content:flex-start;gap:8px;margin-top:6px">
+        <button class="btn alt" id="toggle-guide">Guide me (optional)</button>
+      </div>
+      <div id="why" class="helper" style="margin-top:8px"></div>
+      <hr class="divider"/>
+      <div id="guide" style="display:none">
+        <h2>Tell us about your cat</h2>
+        <div class="inline" style="justify-content:flex-end;margin:6px 0 10px">
+          <button class="btn alt" id="reset-guide" style="display:none">Reset answers</button>
+        </div>
+        <p class="muted" style="margin-top:4px">Tap the best fit. We’ll suggest a starting blend you can tweak.</p>
+        <div class="row" id="q-age" style="display:none">
+          <span class="label">Age group</span>
+          <div class="optgrid">
+            <label class="opt"><input type="radio" name="age" value="kitten">Kitten<small>&lt; 12 months, growing fast</small></label>
+            <label class="opt"><input type="radio" name="age" value="adult">Adult<small>1–7 years, healthy weight</small></label>
+            <label class="opt"><input type="radio" name="age" value="senior">Senior<small>&gt; 7 years, gentler metabolism</small></label>
+          </div>
+        </div>
+        <div class="row" id="q-coat" style="display:none">
+          <span class="label">Coat type</span>
+          <div class="optgrid">
+            <label class="opt"><input type="radio" name="coat" value="short">Short<small>easier grooming</small></label>
+            <label class="opt"><input type="radio" name="coat" value="long">Long<small>more hairball risk</small></label>
+          </div>
+        </div>
+        <div class="row" id="q-hairball" style="display:none">
+          <span class="label">Hairballs / vomiting</span>
+          <div class="optgrid">
+            <label class="opt"><input type="radio" name="hairball" value="rare">Rare / none<small>maybe once in months</small></label>
+            <label class="opt"><input type="radio" name="hairball" value="occasional">Occasional<small>1–2× per month</small></label>
+            <label class="opt"><input type="radio" name="hairball" value="frequent">Frequent<small>weekly or more</small></label>
+            <label class="opt"><input type="radio" name="hairball" value="unsure">Not sure<small>haven't noticed patterns</small></label>
+          </div>
+        </div>
+        <div class="row" id="q-stool" style="display:none">
+          <span class="label">Poop quality</span>
+          <div class="optgrid">
+            <label class="opt"><input type="radio" name="stool" value="normal">Normal<small>firm log, easy to pick</small></label>
+            <label class="opt"><input type="radio" name="stool" value="soft">Soft / mushy<small>loses shape, messy</small></label>
+            <label class="opt"><input type="radio" name="stool" value="hard">Hard / constipated<small>small, dry, infrequent</small></label>
+            <label class="opt"><input type="radio" name="stool" value="unsure">Not sure<small>shared litter / can't tell</small></label>
+          </div>
+        </div>
+        <div class="row" id="q-energy" style="display:none">
+          <span class="label">Energy level</span>
+          <div class="optgrid">
+            <label class="opt"><input type="radio" name="energy" value="low">Low<small>mostly sleeps, slow play</small></label>
+            <label class="opt"><input type="radio" name="energy" value="normal">Normal<small>plays daily, not hyper</small></label>
+            <label class="opt"><input type="radio" name="energy" value="high">High<small>very active / zoomies</small></label>
+          </div>
+        </div>
+        <div class="row" id="q-breed" style="display:none">
+          <span class="label">Breed <span class="muted">(optional)</span></span>
+          <div class="optgrid">
+            <label class="opt"><input type="radio" name="breed" value="dsh">Domestic Short Hair</label>
+            <label class="opt"><input type="radio" name="breed" value="dlh">Domestic Long Hair</label>
+            <label class="opt"><input type="radio" name="breed" value="persian">Persian</label>
+            <label class="opt"><input type="radio" name="breed" value="british">British Shorthair</label>
+            <label class="opt"><input type="radio" name="breed" value="maine">Maine Coon</label>
+            <label class="opt"><input type="radio" name="breed" value="other">Other</label>
+          </div>
+        </div>
+        <div class="row" id="q-focus" style="display:none">
+          <span class="label">Primary focus</span>
+          <div class="optgrid">
+            <label class="opt"><input type="radio" name="focus" value="general">General Wellness<small>balanced daily diet</small></label>
+            <label class="opt"><input type="radio" name="focus" value="hairball">Hairball / Coat<small>extra fiber for coat</small></label>
+            <label class="opt"><input type="radio" name="focus" value="kidney">Kidney Support<small>only if vet-advised</small></label>
+            <label class="opt"><input type="radio" name="focus" value="weight">Weight Management<small>keep calories sensible</small></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card sidebar">
+      <div class="price" id="final-price">Tk0</div>
+      <div class="muted" id="final-qty"></div>
+      <div id="price-saved" class="helper"></div>
+      <div id="next-tier" class="helper"></div>
+      <div class="helper"><button id="price-toggle" class="linklike">Price details</button></div>
+      <div id="price-breakdown" class="helper" style="display:none"></div>
+      <div class="divider"></div>
+      <div class="qty"><label for="qty" class="label" style="margin:0">Quantity</label><input id="qty" type="number" min="1" value="1"></div>
+      <div id="qty-presets" class="chips"></div>
+      <div class="divider"></div>
+      <!-- Delivery area & Payment removed from sidebar -->
+      <div class="inline" style="justify-content:space-between"><span class="muted">Shipping</span><strong id="shipping-fee">Tk0</strong></div>
+      <div class="inline" style="justify-content:space-between"><span class="muted">Grand total</span><strong id="grand-total">Tk0</strong></div>
+      <div class="divider"></div>
+      <button class="cta" id="checkout-btn">Checkout</button>
+      <div class="divider"></div>
+      <h3 style="margin-top:0">Nutrition (per 100 g)</h3>
+      <div class="nutrition" id="nutrition-panel"></div>
+      <div class="divider"></div>
+      <div class="muted" style="font-size:.85rem">Note: Kidney-support blends are for cats on a vet-advised renal diet. This tool isn't medical advice.</div>
+    </div>
+  </section>
+
+  <h2 id="ingredients" class="section-title section">Ingredients</h2>
+  <section class="grid3" id="ingredients-grid"></section>
+
+  <h2 id="testimonials" class="section-title section">Loved by cat parents</h2>
+  <section class="grid3" id="testimonials-grid"></section>
+
+  <h2 id="faq" class="section-title section">FAQ</h2>
+  <section class="grid3" id="faq-grid"></section>
+
+  <footer>
+    <div class="foot">
+      <div>© <span id="year"></span> Boka Biral</div>
+      <div class="muted">Made in Bangladesh</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="checkout-modal">
+    <div class="sheet">
+      <h3 style="margin-top:0">Order summary</h3>
+      <table class="table" id="summary-table"></table>
+      <div class="divider"></div>
+      <div class="inline" style="gap:12px;flex-wrap:wrap">
+        <input id="name" placeholder="Full name" class="field" style="flex:1">
+        <input id="email" placeholder="Email (optional)" class="field" style="width:260px">
+        <input id="phone" placeholder="Phone (11 digits)" class="field" style="width:200px">
+      </div>
+      <div class="inline" style="gap:12px;margin-top:10px;flex-wrap:wrap">
+        <input id="address" placeholder="Address" class="field" style="flex:1">
+        <select id="area" class="field" style="width:220px">
+          <option value="inside">Inside Dhaka</option>
+          <option value="subside">Subside Dhaka</option>
+          <option value="outside">Outside Dhaka</option>
+        </select>
+      </div>
+      <div class="inline" style="gap:12px;margin-top:10px;flex-wrap:wrap">
+        <label class="muted" style="display:flex;align-items:center;gap:8px"><input id="cod-modal" type="checkbox" checked> Cash on Delivery</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn alt" id="close-modal">Close</button>
+        <button class="btn" id="place-order">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- mobilebar markup removed -->
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+// UI state now owns delivery area & payment (no sidebar controls)
+const STATE={area:'inside', cod:true};
+
+const CONFIG=Object.freeze({targetGrams:500,currency:'Tk',packaging:Object.freeze({packet:5,label:5}),markupPercent:50,budgetMax:400,ingredients:Object.freeze([{id:'chicken_base',name:'Chicken Protein Base',pricePerKg:316.6667,nutritionPer100g:Object.freeze({protein:26,fat:14,fiber:6,moisture:8,ash:9,kcal:350,calcium:2,phosphorus:1,sodium:0.5,taurine_mg_per_kg:1000})},{id:'fur_highprot',name:'Fur Care High Protein',pricePerKg:1600,nutritionPer100g:Object.freeze({protein:32,fat:13,fiber:8.5,moisture:7.5,ash:null,kcal:356.4})},{id:'renal_support',name:'Renal Support Formula',pricePerKg:1600,nutritionPer100g:Object.freeze({protein:31,fat:11,fiber:6.5,moisture:8,ash:null,kcal:352})}])});
+const INFO=Object.freeze({chicken_base:'Balanced chicken base. Protein 26%, Fat 14%, Fiber 6%, Moisture 8%, Ash 9%.',fur_highprot:'Coat support. 32% protein, 13% fat, 8.5% fiber.',renal_support:'Kidney-friendly profile. 31% protein.'});
+const CALC=(()=>{const toInt=x=>Math.round(Number(x)*100);const fromInt=i=>i/100;const ingCostInt=(ing,grams)=>Math.round((grams*ing.pricePerKg*100)/1000);const ingredientsCostInt=grams=>CONFIG.ingredients.reduce((s,ing)=>s+ingCostInt(ing,grams[ing.id]||0),0);const packagingInt=()=>toInt((CONFIG.packaging.packet||0)+(CONFIG.packaging.label||0));const bagPriceInt=grams=>Math.round((ingredientsCostInt(grams)+packagingInt())*(100+CONFIG.markupPercent)/100);const shippingFeeInt=(area,weightG)=>{const bands=[[200,[70,100,130]],[500,[70,100,130]],[1000,[80,110,140]],[1500,[80,130,150]],[2000,[100,140,160]],[2500,[110,150,170]]];for(const [cap,[i,s,o]] of bands){if(weightG<=cap){const v=area==='inside'?i:area==='subside'?s:o;return toInt(v)}}const base=toInt(area==='inside'?110:area==='subside'?150:170);const extraPerKg=toInt(area==='outside'?40:30);const overKg=Math.ceil((weightG-2500)/1000);return base+overKg*extraPerKg};const discountBase=q=>{const kg=(q*CONFIG.targetGrams)/1000;if(kg>=5)return 0.04;if(kg>=4)return 0.035;if(kg>=3)return 0.03;if(kg>=2)return 0.025;if(kg>=1)return 0.02;return 0};const discountMaxAllowed=()=>{const m=CONFIG.markupPercent/100;const floor=0.45;const dmax=1-((1+floor)/(1+m));return Math.max(0,dmax)};const discountApplied=q=>Math.min(discountBase(q),discountMaxAllowed());return {toInt,fromInt,bagPriceInt,shippingFeeInt,discountBase,discountMaxAllowed,discountApplied}})();
+let lastAnswers={},budgetTrimmed=false,userEdited=false;
+const stepIds=['q-age','q-coat','q-hairball','q-stool','q-energy','q-breed','q-focus'];
+const steps=stepIds.map(id=>({el:$(id),name:(id==='q-age'?'age':id==='q-coat'?'coat':id==='q-hairball'?'hairball':id==='q-stool'?'stool':id==='q-energy'?'energy':id==='q-breed'?'breed':'focus')})).filter(s=>s.el);
+function getAnswers(){const ans={};document.querySelectorAll('#guide input[type=radio]:checked').forEach(inp=>ans[inp.name]=inp.value);return ans}
+function prepareGuide(){const rows=[...document.querySelectorAll('#guide .row')];let any=false;rows.forEach((row,i)=>{const checked=row.querySelector('input:checked');if(checked)any=true;row.style.display=(i===0||checked)?'block':'none'});const rb=$('reset-guide');if(rb)rb.style.display=any?'inline-flex':'none'}
+const guideContainer=$('guide');
+let lastInteractionWasUser=false;
+const scrollOffset=100;
+document.addEventListener('pointerdown',()=>{lastInteractionWasUser=true},{capture:true});
+function scrollToEl(el){if(!el)return;const y=el.getBoundingClientRect().top+window.scrollY-scrollOffset;window.scrollTo({top:y,behavior:'smooth'});} 
+function handleGuideSelection(label){const row=label.closest('.row');row.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));label.classList.add('active');const input=label.querySelector('input');if(input)input.checked=true;const rows=[...guideContainer.querySelectorAll('.row')];const idx=rows.indexOf(row);const next=rows[idx+1];if(next&&getComputedStyle(next).display==='none')next.style.display='block';applySuggestedBlend();const rb=$('reset-guide');if(rb)rb.style.display='inline-flex';if(lastInteractionWasUser){requestAnimationFrame(()=>{scrollToEl(next||$('sliders'));lastInteractionWasUser=false})}}
+if(guideContainer){guideContainer.addEventListener('click',e=>{const label=e.target.closest('label.opt');if(!label||!guideContainer.contains(label))return;handleGuideSelection(label)});guideContainer.addEventListener('change',e=>{const inp=e.target.closest('input[type="radio"]');if(!inp||!guideContainer.contains(inp))return;const label=inp.closest('label.opt');if(!label)return;handleGuideSelection(label)});} else {const sl=$('sliders');if(sl)sl.scrollIntoView({behavior:'smooth',block:'start'})}
+function isLongHairBreed(v){return v==='dlh'||v==='persian'||v==='maine'}
+function computeFinalPrice(grams){return CALC.fromInt(CALC.bagPriceInt(grams))}
+function capForBudget(grams){budgetTrimmed=false;if(!CONFIG.budgetMax)return grams;let price=computeFinalPrice(grams);const idsByCost=['fur_highprot','renal_support'];while(price>CONFIG.budgetMax){let reduced=false;for(const id of idsByCost){if((grams[id]||0)>0){grams[id]=Math.max(0,(grams[id]-5));grams['chicken_base']=Math.min(CONFIG.targetGrams,(grams['chicken_base']||0)+5);reduced=true;budgetTrimmed=true;price=computeFinalPrice(grams);if(price<=CONFIG.budgetMax)break}}if(!reduced)break}return grams}
+function normalizeToTarget(grams){const sum=Object.values(grams).reduce((a,b)=>a+(b||0),0);const diff=CONFIG.targetGrams-sum;if(diff!==0)grams['chicken_base']=Math.max(0,Math.min(CONFIG.targetGrams,(grams['chicken_base']||0)+diff));return grams}
+const slidersDiv=$('sliders');
+let gramsState={};
+function initSliders(){slidersDiv.innerHTML='';let tmp={};CONFIG.ingredients.forEach(ing=>{tmp[ing.id]=Math.round(CONFIG.targetGrams/CONFIG.ingredients.length)});gramsState=normalizeToTarget(tmp);CONFIG.ingredients.forEach(ing=>{slidersDiv.insertAdjacentHTML('beforeend',`<div class=\"slider-row\"><label><span style=\"display:flex;align-items:center;gap:6px\">${ing.name}<span class=\"info\" tabindex=\"0\">i<span class=\"tip\">${INFO[ing.id]||''}</span></span></span><span class=\"badge\" id=\"pct-${ing.id}\">0%</span></label><input type=\"range\" min=\"0\" max=\"${CONFIG.targetGrams}\" step=\"5\" value=\"${gramsState[ing.id]}\" data-id=\"${ing.id}\"><div class=\"inline\" style=\"justify-content:space-between;margin-top:6px\"><span class=\"muted\">Amount: <strong id=\"g-${ing.id}\">${gramsState[ing.id]}</strong> g</span><button class=\"cta reset-btn\" type=\"button\">Reset</button></div></div>`)});slidersDiv.addEventListener('input',e=>{const r=e.target;if(r&&r.matches('input[type=range]')){userEdited=true;gramsState[r.dataset.id]=parseInt(r.value);normalizeState(r.dataset.id);scheduleRender()}});slidersDiv.addEventListener('click',e=>{const b=e.target.closest('.reset-btn');if(b){userEdited=false;evenSplit()}})}
+function normalizeState(edited){const tgt=CONFIG.targetGrams;let sum=0;CONFIG.ingredients.forEach(i=>sum+=(gramsState[i.id]||0));let diff=tgt-sum;if(diff===0)return;if(edited!=='chicken_base'){gramsState['chicken_base']=Math.max(0,Math.min(tgt,(gramsState['chicken_base']||0)+diff))}sum=0;CONFIG.ingredients.forEach(i=>sum+=(gramsState[i.id]||0));diff=tgt-sum;if(diff===0)return;if(diff<0){let over=-diff;const order=['fur_highprot','renal_support','chicken_base'].filter(id=>id!==edited);for(const id of order){let g=gramsState[id]||0;const take=Math.min(g,over);gramsState[id]=g-take;over-=take;if(over===0)break}}else{if(edited==='chicken_base'){let rem=diff;const incOrder=['fur_highprot','renal_support'];for(const id of incOrder){let cap=tgt-(gramsState[id]||0);if(cap>0){const add=Math.min(cap,rem);gramsState[id]=(gramsState[id]||0)+add;rem-=add;if(rem===0)break}}if(rem>0){gramsState['chicken_base']=Math.min(tgt,(gramsState['chicken_base']||0)+rem)}}else{gramsState['chicken_base']=Math.min(tgt,(gramsState['chicken_base']||0)+diff)}}}
+function evenSplit(){CONFIG.ingredients.forEach(ing=>gramsState[ing.id]=Math.round(CONFIG.targetGrams/CONFIG.ingredients.length));gramsState=normalizeToTarget(gramsState);scheduleRender()}
+function setGrams(obj){CONFIG.ingredients.forEach(ing=>{gramsState[ing.id]=Math.max(0,Math.min(CONFIG.targetGrams,obj[ing.id]||0))});gramsState=normalizeToTarget(gramsState);scheduleRender()}
+function shippingFee(area, weightG){return CALC.fromInt(CALC.shippingFeeInt(area,weightG))}
+let rafId=null;function scheduleRender(){if(rafId)return;rafId=requestAnimationFrame(()=>{rafId=null;render()})}
+function render(){CONFIG.ingredients.forEach(ing=>{const g=gramsState[ing.id]||0;const pct=Math.round((g/CONFIG.targetGrams)*100);const gEl=$(`g-${ing.id}`);const pEl=$(`pct-${ing.id}`);if(gEl)gEl.textContent=g;if(pEl)pEl.textContent=pct+'%';const slider=document.querySelector(`input[type=range][data-id=\"${ing.id}\"]`);if(slider&&parseInt(slider.value)!==g)slider.value=g});let totalWeight=0;const sumN={protein:0,fat:0,fiber:0,moisture:0,ash:0,kcal:0,calcium:0,phosphorus:0,sodium:0};let taurineW=0;CONFIG.ingredients.forEach(ing=>{const g=gramsState[ing.id]||0;totalWeight+=g;for(const k in sumN){const v=ing.nutritionPer100g[k];if(v!==undefined&&v!==null)sumN[k]+=(g*v)/100}const t=ing.nutritionPer100g.taurine_mg_per_kg;if(t!==undefined&&t!==null)taurineW+=g*t});const bagPriceInt=CALC.bagPriceInt(gramsState);const qty=parseInt($('qty').value)||1;const productTotalBeforeInt=bagPriceInt*qty;const d=CALC.discountApplied(qty);const discountAmtInt=Math.round(productTotalBeforeInt*d);const productTotalInt=productTotalBeforeInt-discountAmtInt;$('final-price').textContent=currencyFormatInt(productTotalInt);$('final-qty').textContent=weightLabel(qty)+' • '+qty+' × '+CONFIG.targetGrams+' g';$('price-saved').textContent=(d>0)?('You saved '+currencyFormatInt(discountAmtInt)+' ('+(d*100).toFixed(1)+'%)'):'';const unitBagInt=Math.round(productTotalInt/qty);const perKg=productTotalInt/(qty*CONFIG.targetGrams/1000);$('price-breakdown').textContent='Unit: '+currencyFormatInt(unitBagInt)+' / '+CONFIG.targetGrams+' g • '+currencyFormat(perKg)+' / kg';const areaSel=STATE.area;const shipInt=CALC.shippingFeeInt(areaSel, qty*CONFIG.targetGrams);$('shipping-fee').textContent=currencyFormatInt(shipInt);const grandInt=productTotalInt+shipInt;$('grand-total').textContent=currencyFormatInt(grandInt);updateQtyPresets(bagPriceInt,qty);updateNextTier(bagPriceInt,qty);const panel=$('nutrition-panel');panel.innerHTML='';['protein','fat','fiber','moisture','ash','kcal','calcium','phosphorus','sodium'].forEach(k=>{const total=sumN[k];if(total&&total>0&&totalWeight>0){let avg=(total/totalWeight)*100;panel.insertAdjacentHTML('beforeend',`<div>${labelFor(k)}</div><div><strong>${avg.toFixed(k==='kcal'?0:1)}</strong> ${k==='kcal'?'kcal':'%'}</div>`)}});if(totalWeight>0&&taurineW>0){const taurineAvg=taurineW/totalWeight;panel.insertAdjacentHTML('beforeend',`<div>${labelFor('taurine')}</div><div><strong>${taurineAvg.toFixed(0)}</strong> mg/kg</div>`)}const m=$('checkout-modal');if(m&&m.classList.contains('open'))rebuildSummary();updateWhy()}
+function weightLabel(qty){const grams=qty*CONFIG.targetGrams;if(grams>=1000){const kg=grams/1000;const isInt=Math.abs(kg-Math.round(kg))<1e-9;return (isInt?kg.toFixed(0):kg.toFixed(1))+' kg'}return grams+' g'}
+function currencyFormat(amount){const c=CONFIG.currency;if(c==='BDT')return 'BDT '+Number(amount).toFixed(2);if(c==='Tk')return 'Tk '+Number(amount).toFixed(2);return c+Number(amount).toFixed(2)}
+function currencyFormatInt(poysha){return currencyFormat(CALC.fromInt(poysha))}
+function discountBase(q){return CALC.discountBase(q)}
+function discountMaxAllowed(){return CALC.discountMaxAllowed()}
+function discountApplied(q){return CALC.discountApplied(q)}
+function unitPricePerKgForQty(q,bagPriceInt){const before=bagPriceInt*q;const d=discountApplied(q);const after=before-Math.round(before*d);const kg=(q*CONFIG.targetGrams)/1000;return CALC.fromInt(Math.round(after/kg))}
+function updateQtyPresets(bagPriceInt,currentQty){const presets=[1,2,3,4];let html='';let min=Infinity,minQ=null;presets.forEach(q=>{const u=unitPricePerKgForQty(q,bagPriceInt);if(u<min){min=u;minQ=q}});presets.forEach(q=>{const active=q===currentQty?' active':'';const best=(q===minQ&&discountApplied(q)>0)?'<span class=\"badge-mini\">Best value</span>':'';html+=`<button class=\"chip${active}\" data-qty=\"${q}\">${weightLabel(q)}${best}</button>`});const c=$('qty-presets');if(c)c.innerHTML=html}
+function nextTierTargetQty(qty){const tiers=[2,4,6,8,10];for(const t of tiers){if(qty<t)return t}return null}
+function updateNextTier(bagPriceInt,qty){const target=nextTierTargetQty(qty);const el=$('next-tier');if(!el)return;if(!target){el.textContent='';return}const dCur=discountApplied(qty),dTar=discountApplied(target);if(dTar<=dCur+1e-9){el.textContent='';return}const beforeCur=bagPriceInt*qty,beforeTar=bagPriceInt*target;const extra=(Math.round(beforeTar*dTar)-Math.round(beforeCur*dCur));const add=target-qty;el.innerHTML=`Add ${add} × ${CONFIG.targetGrams} g to reach ${weightLabel(target)} and save ${currencyFormatInt(extra)} (${(dTar*100).toFixed(1)}%). <button class=\"linklike\" id=\"add-next\" data-add=\"${add}\">Add ${add} × ${CONFIG.targetGrams} g</button>`}
+function labelFor(k){const map={protein:'Protein',fat:'Fat',fiber:'Fiber',moisture:'Moisture',ash:'Ash',kcal:'Energy',calcium:'Calcium',phosphorus:'Phosphorus',sodium:'Sodium',taurine:'Taurine'};return map[k]||k}
+function rebuildSummary(){const qty=Math.max(1,parseInt($('qty').value)||1);const bagPriceInt=CALC.bagPriceInt(gramsState);const productBefore=bagPriceInt*qty;const d=discountApplied(qty);const discountAmt=Math.round(productBefore*d);const productAfter=(productBefore-discountAmt);const areaVal=STATE.area;const ship=CALC.shippingFeeInt(areaVal, qty*CONFIG.targetGrams);const grand=(productAfter+ship);const sBefore=currencyFormatInt(productBefore);const sDiscount=currencyFormatInt(discountAmt);const sAfter=currencyFormatInt(productAfter);const sShip=currencyFormatInt(ship);const sGrand=currencyFormatInt(grand);const tbl=$('summary-table');const rows=[];rows.push(`<tr><th>Item</th><th>Grams</th></tr>`);CONFIG.ingredients.forEach(ing=>{const g=gramsState[ing.id]||0;if(g>0)rows.push(`<tr><td>${ing.name}</td><td>${g} g</td></tr>`)});rows.push(`<tr><td>Quantity</td><td>${weightLabel(qty)} (${qty} × ${CONFIG.targetGrams} g)</td></tr>`);rows.push(`<tr><td>Subtotal</td><td><strong>${sBefore}</strong></td></tr>`);if(d>0){rows.push(`<tr><td>Discount</td><td><strong>-${sDiscount}</strong> (${(d*100).toFixed(1)}%)</td></tr>`)}rows.push(`<tr><td>Subtotal</td><td><strong>${sAfter}</strong></td></tr>`);rows.push(`<tr><td>Shipping</td><td><strong>${sShip}</strong> — <em>${areaVal==='inside'?'Inside Dhaka':areaVal==='subside'?'Subside Dhaka':'Outside Dhaka'}</em></td></tr>`);rows.push(`<tr><td>Total</td><td><strong>${sGrand}</strong></td></tr>`);rows.push(`<tr><td>Payment</td><td>${STATE.cod?'Cash on Delivery':'Prepaid'}</td></tr>`);tbl.innerHTML=rows.join('');
+  // Sync modal controls to STATE
+  if($('area')) $('area').value=STATE.area;
+  if($('cod-modal')) $('cod-modal').checked=STATE.cod;
+}
+
+document.addEventListener('click',e=>{const info=e.target.closest('.info');document.querySelectorAll('.info.open').forEach(el=>{if(el!==info)el.classList.remove('open')});if(info)info.classList.toggle('open');const chip=e.target.closest('.chip[data-qty]');if(chip){const q=parseInt(chip.dataset.qty,10);$('qty').value=q;scheduleRender()}const add=e.target.closest('#add-next');if(add){const inc=parseInt(add.dataset.add,10)||1;$('qty').value=(Math.max(1,parseInt($('qty').value)||1)+inc);scheduleRender()}});
+
+function applySuggestedBlend(){const a=getAnswers();lastAnswers=a;let mixPct={chicken_base:100,fur_highprot:0,renal_support:0};if(a.age==='kitten')mixPct={chicken_base:85,fur_highprot:15,renal_support:0};if(a.age==='senior')mixPct={chicken_base:95,fur_highprot:5,renal_support:0};if(a.hairball==='occasional')mixPct.fur_highprot=Math.max(mixPct.fur_highprot,15);if(a.hairball==='frequent')mixPct.fur_highprot=Math.max(mixPct.fur_highprot,20);if(a.stool==='soft')mixPct.fur_highprot=Math.min(20,Math.max(mixPct.fur_highprot,10));if(a.stool==='hard')mixPct.fur_highprot=Math.min(20,Math.max(mixPct.fur_highprot,15));if(a.energy==='low')mixPct.fur_highprot=Math.max(0,(mixPct.fur_highprot||0)-5);if(a.energy==='high')mixPct.fur_highprot=Math.min(25,(mixPct.fur_highprot||0)+5);if(a.coat==='long'||isLongHairBreed(a.breed))mixPct.fur_highprot=Math.min(25,(mixPct.fur_highprot||0)+5);if(a.focus==='hairball')mixPct.fur_highprot=Math.max(mixPct.fur_highprot,15);if(a.focus==='kidney')mixPct={chicken_base:30,fur_highprot:0,renal_support:70};if(a.focus==='weight')mixPct.fur_highprot=Math.min(15,mixPct.fur_highprot||10);const nonChicken=(mixPct.fur_highprot||0)+(mixPct.renal_support||0);mixPct.chicken_base=Math.max(0,100-nonChicken);let grams={};Object.keys(mixPct).forEach(k=>grams[k]=Math.round(CONFIG.targetGrams*(mixPct[k]/100)));grams=normalizeToTarget(grams);if(a.focus!=='kidney')grams=capForBudget(grams);if(!userEdited) setGrams(grams);updateWhy()}
+function updateWhy(){const a=lastAnswers||{};const bits=[];if(a.focus==='kidney')bits.push('prioritised kidney comfort (vet‑advised)');if(a.hairball==='occasional'||a.hairball==='frequent'||a.coat==='long')bits.push('added a little coat‑care boost');if(a.stool==='soft')bits.push('kept fiber steady for softer stools');if(a.stool==='hard')bits.push('nudged fiber to help regularity');if(a.age==='kitten')bits.push('bumped protein gently for growth');if(a.age==='senior')bits.push('kept a softer balance for seniors');if(a.energy==='high')bits.push('tuned for playful energy');if(a.energy==='low')bits.push('easy‑going for mellow days');$('why').textContent=bits.length?'Why this blend: '+bits.join(' • ')+'.':''}
+
+initSliders();
+scheduleRender();
+
+$('qty').addEventListener('input',()=>{const v=Math.max(1,parseInt($('qty').value)||1);$('qty').value=v;scheduleRender()});
+// Sidebar controls removed; render reads STATE
+$('year').textContent=new Date().getFullYear();
+const modal=$('checkout-modal');
+function openModal(){modal.classList.add('open')}function closeModal(){modal.classList.remove('open')}
+$('checkout-btn').addEventListener('click',()=>{openModal();rebuildSummary()});
+$('close-modal').addEventListener('click',closeModal);
+// Click on gray backdrop to dismiss; ESC to close
+modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && modal.classList.contains('open')) closeModal(); });
+
+// Modal controls drive STATE
+const areaModal=$('area');if(areaModal){areaModal.addEventListener('change',e=>{STATE.area=e.target.value;scheduleRender();rebuildSummary()})}
+const codModal=$('cod-modal');if(codModal){codModal.addEventListener('change',e=>{STATE.cod=e.target.checked;rebuildSummary()})}
+
+$('price-toggle').addEventListener('click',()=>{const box=$('price-breakdown');box.style.display=(box.style.display==='none'||box.style.display==='')?'block':'none'});
+const toggleGuide=$('toggle-guide');const guide=$('guide');
+if(toggleGuide&&guide){toggleGuide.addEventListener('click',(e)=>{const isHidden=getComputedStyle(guide).display==='none';if(isHidden){guide.style.display='block';prepareGuide();if(e.isTrusted){const rect=guide.getBoundingClientRect();if(rect.top<80)window.scrollBy({top:rect.top-80,behavior:'smooth'})}}else{guide.style.display='none'}})}
+const resetBtn=$('reset-guide');
+if(resetBtn){resetBtn.addEventListener('click',()=>{document.querySelectorAll('#guide input[type=radio]').forEach(i=>i.checked=false);document.querySelectorAll('#guide .opt').forEach(o=>o.classList.remove('active'));lastAnswers={};userEdited=false;evenSplit();prepareGuide();scrollToEl(document.querySelector('#q-age'));updateWhy();resetBtn.style.display='none'})}
+
+function card(html){return `<div class=\"benefit\">${html}</div>`}
+(function renderStatic(){const ig=$('ingredients-grid');ig.innerHTML=CONFIG.ingredients.map(ing=>card(`<h3 style=\"margin:0 0 6px\">${ing.name}</h3><p class=\"muted\" style=\"margin:0\">${INFO[ing.id]||''}</p>`)).join('');const testi=[{q:'“My Persian used to struggle with hairballs. Two weeks on their custom blend and… gone.”',by:'— Riya S., Dhaka'},{q:'“Clear pricing, fresh smell, shiny coat. I’m not going back to random mixes.”',by:'— Tanvir A., Gulshan'}];$('testimonials-grid').innerHTML=testi.map(t=>card(`<p style=\"margin:0 0 8px\">${t.q}</p><div class=\"muted\">${t.by}</div>`)).join('');const faqs=[{q:'Is 1 kg one big bag?',a:'We ship in 500 g packs for freshness. 1 kg = two packs.'},{q:'Why is the price lower?',a:'Sensible sourcing and lean ops. We prefer repeat buyers over big margins.'},{q:'Is this vet food?',a:'No medical claims. Renal mixes are only for cats already on a vet‑advised diet.'}];$('faq-grid').innerHTML=faqs.map(f=>card(`<h3 style=\"margin:0 0 6px\">${f.q}</h3><p class=\"muted\" style=\"margin:0\">${f.a}</p>`)).join('')})()
+
+});
+</script>
+</body>
+</html>
